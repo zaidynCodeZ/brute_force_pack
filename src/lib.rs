@@ -1,5 +1,17 @@
 pub mod engine;
 
+pub fn u64_to_string(candidate: u64) -> String{
+    let mut c = String::new();
+    let mut candidate = candidate;
+    let mask: u8 = 255;
+    while candidate > 0 {
+        c.push((candidate as u8 & mask) as char);
+        candidate >>= 8;
+    }
+    c = c.chars().rev().collect();
+    c
+}
+
 pub trait Alphabet<const BATCH_SIZE: usize>: Copy {
     const ALPHABET: &'static [u8];
 }

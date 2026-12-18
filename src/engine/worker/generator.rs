@@ -9,7 +9,7 @@ pub struct Generator<A: Alphabet<N>, const N: usize> {
 
 impl<A: Alphabet<N>, const N: usize> Generator<A, N> {
     pub fn print_candidate(candidate: u64) {
-        let mut c = "".to_string();
+        let mut c = String::new();
         let mut candidate = candidate;
         let mask: u8 = 255;
         while candidate > 0 {

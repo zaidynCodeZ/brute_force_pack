@@ -5,16 +5,17 @@ use crate::engine::worker::verifier;
 use std::time::Instant;
 
 fn main() {
-    // Quick example to generate the word "graphed"
-    let target = "llllllll";
-    let hash = verifier::Plaintext::new(target); // No encoding for this run
+    // Quick example to find the word "hashd"
+    let target = "23777890fa77b137063093cbffea47ecb0345a0c137bdb30b7864edfa041e8ce";
+    let hash = verifier::SHA256::new(target).unwrap();
 
-    let mut engine = engine::Engine::build(hash, Standard, 7);
+    let mut engine = engine::Engine::build(hash, Standard, 5);
 
     let start = Instant::now();
     let r = engine.run();
     if let Some(result) = r {
-        println!("{} found in {:?}", result, start.elapsed());
+        let s = u64_to_string(result);
+        println!("{} found in {:?}", s, start.elapsed());
     } else {
         println!("Target not found in {:?}", start.elapsed());
     }
